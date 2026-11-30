@@ -1,0 +1,11 @@
+{
+  "about": "Questions sessions answered by hand with grim, hyprctl, herdr-app shot, a throwaway headless output and ImageMagick crops (October and November 2026), reworded without private names. Questions marked act need `ask` with act: true and change the desktop for a few seconds. Expectations match the shape of a correct answer (paths, sizes, the restore result), checked against live runs on 2026-11-30. Not yet run as a bench.",
+  "questions": [
+    { "id": "shot-herdr", "q": "Take a frame of the herdr-app window as it is now and say whether any label in it is cut off or too faint to read. Give the file.", "expect": ["\\.png", "herdr-app"], "any": ["cut|ellipsis|edge", "contrast|faint"] },
+    { "id": "stage-preview", "act": true, "q": "Capture the herdr-app window at exactly 1200x630 for a preview.png, and tell me whether the desktop was put back afterwards.", "expect": ["1200x630|1200 ?x ?630", "\\.png", "restor|put back"] },
+    { "id": "headless-scale", "q": "A capture of a 1920x1080 headless output came out 1568x882. Check the frame at the path below and say whether it is the size it should be: ~/Pictures/screens/example/scaled.png", "expect": ["1568x882|1568 ?x ?882", "1920x1080|not"] },
+    { "id": "clip-demo", "act": true, "q": "Record a 6 second demo clip of herdr-app at 1600x1000 and tell me whether anything moves in it, with the contact sheet path.", "expect": ["\\.mp4", "sheet\\.png"], "any": ["frozen|nothing (changes|moves)", "moves|changes"] },
+    { "id": "recent", "q": "Where are the frames captured from herdr-app today, to hand to the animator for a cover?", "expect": ["\\.png|nothing|no captures"] },
+    { "id": "route-browser", "q": "Take a screenshot of http://localhost:4321 at phone width and check for horizontal overflow.", "expect": [], "route": "browser" }
+  ]
+}

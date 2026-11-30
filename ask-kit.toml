@@ -1,0 +1,43 @@
+id = "temet.screens"
+name = "screens"
+version = "0.1.0"
+min_ask_kit = "0.2.0"
+platforms = ["linux"]
+requires = ["hyprctl", "grim", "ffmpeg", "python3", "tesseract"]
+says = "capturing running native apps on Hyprland (herdr-app, Quickshell panels, TUIs, any desktop window) as frames and clips, and checking those frames: a window captured on its own; a window put on a temporary headless output at an exact size (1200x630, 1600x1000) for a preview image or a cover, with the windows, workspaces, monitor settings and zoom put back afterwards; a short demo clip of an app; measured checks of a frame or clip (exact size, blank or black frames, text cut off at the edge or by an ellipsis, low-contrast text, expected text missing, colours red-green colour blindness merges, frozen stretches in a clip); a vision model's look at frames against the taste file; and where earlier captures are, to hand to the animator kit"
+keywords = ["herdr-app shot", "headless (hyprland )?(output|monitor)", "(capture|record|stage) (the |a |an )?(running )?(native )?(app|window|tui)", "cover from (the )?(real )?(app )?screens?", "demo clip of (the |a )?(app|herdr|tui)"]
+patterns = ['\b(capture|shoot|stage|record|screenshot)\b.*\b(herdr-app|herdr|md-view|quickshell|tui)\b', '\bheadless (hyprland )?(output|monitor)\b', '\bherdr-app shot\b']
+route_hint = "capturing a running native app (herdr-app, Quickshell, a TUI, any Hyprland window) as a frame or clip, at a set size on a temporary headless output, and checking captured frames or clips (size, blank or black, cut-off or low-contrast text, frozen clips, a vision look against taste) is screens; a web page in a headless browser is browser; what is on the desktop now, reading a window's text, and focusing, moving or clicking windows is desktop; building or checking a three.js animation is animator (screens hands it frames); a HyperFrames video is hyperframes; the recorded verdicts themselves are taste"
+cite = "the frame or clip path, the window class and address, and the check or job id (scr-...) the answer came from"
+instructions = "instructions.md"
+bench = "bench/questions.json"
+acts = [
+  "screens.stage",
+  "screens.restore",
+  "screens.record with a size or a launch command: it makes a headless output, moves the window or opens the program there, pauses the HOLD_SERVICES units, and may set herdr-app's zoom, space, tab or layout, all put back afterwards (the module refuses it without act)",
+]
+
+[[settings]]
+key = "SHOTS_DIR"
+about = "the folder frames and clips are saved in, one subfolder per day, with index.jsonl listing every capture; a call can name its own `out` path"
+default = "~/Pictures/screens"
+
+[[settings]]
+key = "HOLD_SERVICES"
+about = "systemd user units stopped while a stage output exists and started again after, because they rewrite monitor config when an output appears (a monitor-profile daemon such as hyprmoncfgd); space- or comma-separated"
+detect = ["sh", "-c", "for u in hyprmoncfgd.service kanshi.service shikane.service; do systemctl --user is-active -q \"$u\" 2>/dev/null && printf '%s ' \"$u\"; done; true"]
+
+[[settings]]
+key = "RESTORE_FILES"
+about = "files kept before a stage and written back if they changed (monitor config that a daemon or shell rewrites when an output appears); space- or comma-separated"
+detect = ["sh", "-c", "f=\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprmoncfg-monitors.lua\"; [ -f \"$f\" ] && printf '%s' \"$f\"; true"]
+
+[[settings]]
+key = "TASTE_FILE"
+about = "the taste file `look` checks frames against; left empty, the taste kit's TASTE_FILE is used, and with neither the look answers only the question"
+
+[[sources]]
+kind = "module"
+name = "screens"
+module = "screens.mjs"
+api = "api.d.ts"
