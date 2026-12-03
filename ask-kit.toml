@@ -16,6 +16,7 @@ acts = [
   "screens.restore",
   "screens.record with a size or a launch command: it makes a headless output, moves the window or opens the program there, pauses the HOLD_SERVICES units, and may set herdr-app's zoom, space, tab or layout, all put back afterwards (the module refuses it without act)",
 ]
+fits = ["~/.config", "*.qml", "PKGBUILD", { file = "Cargo.toml", has = '\b(gpui|ratatui|crossterm|egui|eframe|iced|gtk4?|tauri|winit|slint|wgpu|herdr)\b' }, { file = "package.json", has = '"(ink|electron|@tauri-apps/api)"\s*:' }]
 
 [[settings]]
 key = "SHOTS_DIR"
