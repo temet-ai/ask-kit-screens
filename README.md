@@ -21,8 +21,9 @@ panels, TUIs and any other window.
   - colour pairs that red-green colour blindness merges.
 - Measured checks of a clip: its length and frame rate, black and frozen stretches, and a contact
   sheet.
-- A look by a vision model (Claude Sonnet through the `claude` CLI). It answers what the
-  measurements cannot, and names the verdicts in a taste file that a frame runs into.
+- A look by a vision model (Claude Haiku through the `claude` CLI, or the model `LOOK_MODEL` or
+  the call names). It answers what the measurements cannot, and names the verdicts in a taste
+  file that a frame runs into.
 - Where earlier captures are, so they can go to the animator kit for covers and demo clips.
 
 Example asks:
@@ -90,6 +91,7 @@ staged with zoom or herdr commands.
 | `HOLD_SERVICES` | user units paused while a stage exists | detected: `hyprmoncfgd`, `kanshi` or `shikane` when active |
 | `RESTORE_FILES` | files kept and written back if they change | detected: `~/.config/hypr/hyprmoncfg-monitors.lua` when present |
 | `TASTE_FILE` | the taste file `look` checks against | the taste kit's `TASTE_FILE` |
+| `LOOK_MODEL` | the Claude model `look` runs on: `haiku`, `sonnet`, `opus` or a `claude-...` id | `haiku` |
 
 ## Tests
 

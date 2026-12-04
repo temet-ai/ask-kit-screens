@@ -13,7 +13,7 @@ import path from "node:path";
 import { makeHypr, realExec } from "./lib/hypr.mjs";
 import { denied, isTerminal, mask, overlap } from "./lib/guard.mjs";
 import { makeHerdr, parseSize, pickWindow, readJson, recover, HERDR_COMMANDS } from "./lib/stage.mjs";
-import { brief, checkFrame, contactSheet, list, logLine, newJob, outFile, paths, remember, waitJob } from "./lib/work.mjs";
+import { brief, checkFrame, contactSheet, list, logLine, lookModel, newJob, outFile, paths, remember, waitJob } from "./lib/work.mjs";
 import { frames, measureClip } from "./lib/clip.mjs";
 
 const home = (p) => String(p ?? "").replace(/^~(?=$|\/)/, os.homedir());
@@ -174,9 +174,10 @@ export function makeScreens({ settings = {}, act = false, exec = realExec } = {}
       return brief(c);
     },
 
-    /** A vision model (Claude Sonnet through the claude CLI) looks at frames: a question, and the taste file's verdicts when one is set. */
+    /** A vision model (Claude Haiku by default, through the claude CLI) looks at frames: a question, and the taste file's verdicts when one is set. */
     async look(files, o = {}) {
-      const id = newJob("look", { files: list(files), question: o.question, taste: o.taste }, settings);
+      const model = lookModel(o, settings);
+      const id = newJob("look", { files: list(files), question: o.question, taste: o.taste, model }, settings);
       return summary(await waitJob(id, Number(o.wait ?? 50)));
     },
 

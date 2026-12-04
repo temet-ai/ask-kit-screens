@@ -37,6 +37,11 @@ detect = ["sh", "-c", "f=\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprmoncfg-mon
 key = "TASTE_FILE"
 about = "the taste file `look` checks frames against; left empty, the taste kit's TASTE_FILE is used, and with neither the look answers only the question"
 
+[[settings]]
+key = "LOOK_MODEL"
+about = "the Claude model `look` runs on through the claude CLI: haiku, sonnet, opus or a claude-... model id; a call can name its own `model`"
+default = "haiku"
+
 [[sources]]
 kind = "module"
 name = "screens"
