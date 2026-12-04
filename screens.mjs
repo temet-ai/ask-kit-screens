@@ -174,7 +174,7 @@ export function makeScreens({ settings = {}, act = false, exec = realExec } = {}
       return brief(c);
     },
 
-    /** A vision model (Claude Haiku by default, through the claude CLI) looks at frames: a question, and the taste file's verdicts when one is set. */
+    /** A vision model (Claude Haiku by default, through the claude CLI) looks at frames: a question, and with taste: true the taste file's visual verdicts. */
     async look(files, o = {}) {
       const model = lookModel(o, settings);
       const id = newJob("look", { files: list(files), question: o.question, taste: o.taste, model }, settings);

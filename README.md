@@ -22,8 +22,8 @@ panels, TUIs and any other window.
 - Measured checks of a clip: its length and frame rate, black and frozen stretches, and a contact
   sheet.
 - A look by a vision model (Claude Haiku through the `claude` CLI, or the model `LOOK_MODEL` or
-  the call names). It answers what the measurements cannot, and names the verdicts in a taste
-  file that a frame runs into.
+  the call names). It answers what the measurements cannot, and, when asked (`taste: true`), names
+  the verdicts in the taste file's Visual work section that a frame runs into.
 - Where earlier captures are, so they can go to the animator kit for covers and demo clips.
 
 Example asks:

@@ -74,7 +74,7 @@ declare const screens: {
    */
   check(file: string, o?: { size?: string; expect?: string | string[]; ocr?: boolean; sparse?: boolean; frames?: number }): Promise<FrameChecks | ClipInfo>;
 
-  /** A vision model (Claude Haiku unless model or LOOK_MODEL says otherwise, through the claude CLI on the subscription) looks at frames with a question, and against the taste file unless taste: false. A job; typically 10-30 s. */
+  /** A vision model (Claude Haiku unless model or LOOK_MODEL says otherwise, through the claude CLI on the subscription) looks at frames with a question; with taste: true it also names the verdicts from the taste file's Visual work section that a frame runs into. A job; typically 10-30 s. */
   look(files: string | string[], o?: { question?: string; taste?: boolean; model?: "haiku" | "sonnet" | "opus" | string; wait?: number }): Promise<Job & { files?: string[]; taste?: string | null; answer?: string; model?: string; seconds?: number; costUsd?: number | null }>;
 
   /** A job's state, waiting up to `seconds` (at most 55) while it runs. */

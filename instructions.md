@@ -36,7 +36,8 @@ How to work:
   `sparse: true` for screens of scattered labels.
 - `screens.look(files, { question })` spends a vision model's turn: use it only when the request
   asks how a frame looks, whether the right thing is shown, or what the taste file would say, and
-  not for what `check` measures. It reads the taste file's verdicts too. Quote its findings as the
+  not for what `check` measures. Pass `taste: true` only when the request asks about taste or
+  recorded verdicts; then it also reads the taste file's Visual work section. Quote its findings as the
   vision model's, with the frame path.
 - Handing frames on (to the animator kit for covers and demo clips, or to the caller): give the
   file paths, the size and the check result; `screens.recent()` lists earlier captures.
